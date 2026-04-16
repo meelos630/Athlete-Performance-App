@@ -1,0 +1,25 @@
+<svg width="1200" height="960" viewBox="0 0 1200 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="960" rx="56" fill="#07111F"/>
+  <rect x="40" y="40" width="1120" height="880" rx="40" fill="url(#paint0_linear)"/>
+  <circle cx="898" cy="232" r="168" fill="#12B981" fill-opacity="0.18"/>
+  <circle cx="248" cy="760" r="200" fill="#F59E0B" fill-opacity="0.16"/>
+  <path d="M739 188C780.421 188 814 154.421 814 113C814 71.5786 780.421 38 739 38C697.579 38 664 71.5786 664 113C664 154.421 697.579 188 739 188Z" fill="#E2E8F0" fill-opacity="0.18"/>
+  <path d="M674 250C728 223 792 233 832 289L895 378L1020 444C1045 457 1055 488 1042 512C1030 536 999 547 974 533L817 449C809 445 802 439 797 432L749 365L712 476L790 575L925 594C956 598 977 628 973 660C969 691 940 712 909 709L746 691C731 689 718 681 709 670L598 520C588 506 585 488 590 471L650 281C654 267 663 256 674 250Z" fill="#0F172A"/>
+  <path d="M590 450L481 534L395 710C381 739 346 752 317 738C288 724 275 689 289 660L390 447C394 438 401 430 409 423L552 312L590 450Z" fill="#0F172A"/>
+  <rect x="110" y="134" width="344" height="196" rx="28" fill="#081120" fill-opacity="0.8" stroke="white" stroke-opacity="0.12"/>
+  <text x="146" y="192" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="24" font-weight="700">WEEKLY LOAD</text>
+  <rect x="146" y="224" width="270" height="14" rx="7" fill="#112033"/>
+  <rect x="146" y="224" width="186" height="14" rx="7" fill="#34D399"/>
+  <text x="146" y="284" fill="#94A3B8" font-family="Arial, sans-serif" font-size="18">Recovery priority: High</text>
+  <text x="146" y="316" fill="#94A3B8" font-family="Arial, sans-serif" font-size="18">School load: Moderate</text>
+  <rect x="110" y="624" width="296" height="180" rx="28" fill="#081120" fill-opacity="0.85" stroke="white" stroke-opacity="0.12"/>
+  <text x="146" y="682" fill="#E2E8F0" font-family="Arial, sans-serif" font-size="24" font-weight="700">DAILY FOCUS</text>
+  <text x="146" y="732" fill="#94A3B8" font-family="Arial, sans-serif" font-size="18">• Finish school task before training</text>
+  <text x="146" y="766" fill="#94A3B8" font-family="Arial, sans-serif" font-size="18">• Hydrate during school hours</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="83" y1="60" x2="1049" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1527"/>
+      <stop offset="1" stop-color="#091220"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 221 70% 6%;
+  --foreground: 210 40% 98%;
+  --card: 220 45% 9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 220 45% 9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 156 83% 49%;
+  --primary-foreground: 220 50% 10%;
+  --secondary: 220 36% 16%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 218 25% 18%;
+  --muted-foreground: 215 20% 70%;
+  --accent: 38 100% 63%;
+  --accent-foreground: 220 50% 10%;
+  --border: 219 25% 18%;
+  --input: 220 28% 16%;
+  --ring: 156 83% 49%;
+  --surface: 220 38% 11%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-slate-950 text-slate-50;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.15), transparent 18rem),
+    radial-gradient(circle at 80% 0%, rgba(245, 158, 11, 0.15), transparent 16rem),
+    linear-gradient(160deg, #020617 0%, #081120 38%, #020617 100%);
+}
+
+a {
+  @apply transition-colors;
+}
+
+::selection {
+  background: rgba(52, 200, 144, 0.35);
+  color: white;
+}
+
+.panel-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.glass-line {
+  position: relative;
+}
+
+.glass-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.app-shell {
+  @apply min-h-screen;
+  background-image:
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 20rem),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 1));
+}
+
+.metric-glow {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 40px rgba(15, 23, 42, 0.3);
+}
+
+.text-balance {
+  text-wrap: balance;
+}

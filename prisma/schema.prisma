@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ATHLETE
+  ADMIN
+}
+
+enum ScheduleSource {
+  AI
+  MANUAL
+}
+
+model User {
+  id                String             @id @default(cuid())
+  name              String
+  email             String             @unique
+  phone             String
+  passwordHash      String
+  role              Role               @default(ATHLETE)
+  athleteProfile    AthleteProfile?
+  goals             Goal[]
+  trackingLogs      DailyTrackingLog[]
+  scheduleItems     ScheduleItem[]
+  aiRecommendations AIRecommendation[]
+  progressSummaries ProgressSummary[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+}
+
+model AthleteProfile {
+  id                      String   @id @default(cuid())
+  userId                  String   @unique
+  sport                   String
+  position                String
+  age                     Int
+  heightCm                Int
+  weightKg                Int
+  goal                    String
+  struggles               String[]
+  schoolStart             String
+  schoolEnd               String
+  trainingDays            String[]
+  trainingTime            String?
+  goesToGym               Boolean
+  workoutDays             String[]
+  hasCompetitions         Boolean
+  sleepHours              Float
+  nutritionRating         Int
+  waterLiters             Float
+  motivationLevel         Int
+  improveFirst            String
+  schoolStress            Int
+  freeTimeHours           Float
+  helpAreas               String[]
+  injuryHistory           String?
+  recoveryHabits          String[]
+  confidenceLevel         Int
+  consistencyLevel        Int
+  timeManagementStruggles String[]
+  equipmentAccess         String
+  sleepQuality            Int
+  matchFrequency          String
+  currentRoutineQuality   Int
+  shortTermGoal           String
+  longTermGoal            String
+  onboardingCompleted     Boolean  @default(false)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Goal {
+  id           String   @id @default(cuid())
+  userId       String
+  title        String
+  category     String
+  targetValue  Float?
+  currentValue Float?
+  unit         String?
+  dueDate      DateTime?
+  status       String   @default("ACTIVE")
+  isPrimary    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model DailyTrackingLog {
+  id               String   @id @default(cuid())
+  userId           String
+  date             DateTime
+  trainingSummary  String
+  trainingType     String
+  durationMinutes  Int
+  intensity        Int
+  mood             Int
+  energyLevel      Int
+  motivationLevel  Int
+  sleepHours       Float
+  sleepQuality     Int
+  waterLiters      Float
+  mealsSummary     String
+  recoveryWork     String
+  notes            String?
+  sorenessLevel    Int
+  discomfortNotes  String?
+  schoolStress     Int
+  gamePerformance  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+model ScheduleItem {
+  id          String         @id @default(cuid())
+  userId      String
+  title       String
+  category    String
+  dayOfWeek   String
+  startTime   String
+  endTime     String
+  description String?
+  source      ScheduleSource @default(MANUAL)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AIRecommendation {
+  id                      String   @id @default(cuid())
+  userId                  String
+  summary                 String
+  weeklySchedule          Json
+  trainingRecommendations Json
+  recoverySuggestions     Json
+  nutritionGuidance       Json
+  habitAdvice             Json
+  motivationSupport       Json
+  dailyFocusTasks         Json
+  performanceInsights     Json
+  improvementAreas        Json
+  promptVersion           String   @default("v1")
+  rawResponse             Json?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProgressSummary {
+  id               String   @id @default(cuid())
+  userId           String
+  weekStart        DateTime
+  consistencyScore Int
+  avgSleep         Float
+  avgMood          Float
+  avgMotivation    Float
+  avgRecovery      Float
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, weekStart])
+}
+
+model AdminContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  type      String
+  title     String
+  body      String
+  imageUrl  String?
+  isEnabled Boolean  @default(true)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OnboardingQuestion {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  label       String
+  description String?
+  type        String
+  step        Int
+  sortOrder   Int
+  required    Boolean  @default(true)
+  options     Json?
+  isEnabled   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
